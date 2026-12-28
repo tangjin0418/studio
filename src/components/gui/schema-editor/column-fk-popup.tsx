@@ -28,12 +28,12 @@ export default function ColumnForeignKeyPopup({
       </PopoverTrigger>
       <PopoverContent>
         <div className="flex flex-col gap-2">
-          <div className="font-semibold text-sm">Foreign Key</div>
+          <div className="font-semibold text-sm">外鍵</div>
 
           <Separator />
 
           <div className="flex flex-col gap-2 mt-2">
-            <Label className="text-xs font-normal">Foreign Table Name</Label>
+            <Label className="text-xs font-normal">參照資料表名稱</Label>
             <TableCombobox
               schemaName={schemaName}
               value={constraint.foreignTableName}
@@ -53,7 +53,7 @@ export default function ColumnForeignKeyPopup({
 
           {constraint.foreignTableName && (
             <div className="flex flex-col gap-2 mt-2">
-              <Label className="text-xs font-normal">Foreign Column Name</Label>
+              <Label className="text-xs font-normal">參照欄位名稱</Label>
               <TableColumnCombobox
                 value={(constraint.foreignColumns ?? [undefined])[0]}
                 disabled={disabled}
@@ -86,7 +86,7 @@ export default function ColumnForeignKeyPopup({
               });
             }}
           >
-            Remove Constraint
+            移除限制條件
           </Button>
         </div>
       </PopoverContent>

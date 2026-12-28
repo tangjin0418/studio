@@ -47,10 +47,10 @@ export function OperationBlock(props: ExplainNodeProps) {
       <TooltipContent>
         <div>
           {props.data.using_temporary_table && (
-            <p className="text-[9pt]!">Using Temporary Table: True</p>
+            <p className="text-[9pt]!">使用暫存資料表：是</p>
           )}
           <p className="text-[9pt]!">
-            Using Filesort: {props.data.using_filesort ? "True" : "False"}
+            使用檔案排序：{props.data.using_filesort ? "是" : "否"}
           </p>
         </div>
       </TooltipContent>

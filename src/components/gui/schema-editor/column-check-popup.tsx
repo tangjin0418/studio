@@ -23,11 +23,11 @@ export default function ColumnCheckPopup({
       </PopoverTrigger>
       <PopoverContent>
         <div className="flex flex-col gap-2">
-          <div className="font-semibold text-sm">Check</div>
+          <div className="font-semibold text-sm">檢查條件</div>
 
           <Textarea
             rows={4}
-            placeholder="Check Expression"
+            placeholder="檢查運算式"
             className="font-mono bg-background"
             disabled={disabled}
             value={constraint.checkExpression ?? ""}
@@ -53,7 +53,7 @@ export default function ColumnCheckPopup({
               });
             }}
           >
-            Remove Constraint
+            移除限制條件
           </Button>
         </div>
       </PopoverContent>

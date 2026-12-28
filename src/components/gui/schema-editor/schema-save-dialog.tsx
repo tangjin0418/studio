@@ -54,7 +54,7 @@ export default function SchemaSaveDialog({
             ),
             key: "_schema_" + schema.name.new,
             identifier: "_schema_" + schema.name.new,
-            title: "Edit " + schema.name.new,
+            title: "編輯 " + schema.name.new,
             icon: LucideTableProperties,
           });
         } else if (schema.name.old && schema.schemaName) {
@@ -81,7 +81,7 @@ export default function SchemaSaveDialog({
   return (
     <AlertDialog open onOpenChange={onClose}>
       <AlertDialogContent>
-        <AlertDialogTitle>Preview</AlertDialogTitle>
+        <AlertDialogTitle>預覽</AlertDialogTitle>
 
         {errorMessage && (
           <div className="flex items-end justify-end gap-4 font-mono text-sm text-red-500">
@@ -90,10 +90,10 @@ export default function SchemaSaveDialog({
           </div>
         )}
 
-        <p>Are you sure you want to run this change?</p>
+        <p>確定要套用這項變更嗎？</p>
         <CodePreview code={previewScript.join(";\n")} />
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>取消</AlertDialogCancel>
           <Button onClick={onSave}>
             {isExecuting ? (
               <LucideLoader className="mr-2 h-4 w-4 animate-spin" />

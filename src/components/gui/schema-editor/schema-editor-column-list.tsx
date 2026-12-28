@@ -121,7 +121,7 @@ function ColumnItemType({
         disabled={disabled}
       >
         <SelectTrigger className="rounded-none border-0 bg-inherit text-sm shadow-none">
-          <SelectValue placeholder="Select datatype" />
+          <SelectValue placeholder="選擇資料型別" />
         </SelectTrigger>
         <SelectContent>
           {databaseDriver.columnTypeSelector.dropdownOptions.map((option) => (
@@ -295,7 +295,7 @@ function ColumnItem({
               </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent>
-              <DropdownMenuLabel>Constraint</DropdownMenuLabel>
+              <DropdownMenuLabel>限制條件</DropdownMenuLabel>
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 inset
@@ -304,7 +304,7 @@ function ColumnItem({
                   change({ constraint: { primaryKey: true } });
                 }}
               >
-                Primary Key
+                主鍵
               </DropdownMenuItem>
               <DropdownMenuItem
                 inset
@@ -313,7 +313,7 @@ function ColumnItem({
                   change({ constraint: { unique: true } });
                 }}
               >
-                Unique
+                唯一
               </DropdownMenuItem>
               <DropdownMenuItem
                 inset
@@ -326,7 +326,7 @@ function ColumnItem({
                   });
                 }}
               >
-                Check Constraint
+                檢查限制
               </DropdownMenuItem>
               <DropdownMenuItem
                 inset
@@ -339,7 +339,7 @@ function ColumnItem({
                   });
                 }}
               >
-                Foreign Key
+                外鍵
               </DropdownMenuItem>
               <DropdownMenuItem
                 inset
@@ -353,7 +353,7 @@ function ColumnItem({
                   });
                 }}
               >
-                Virtuality
+                虛擬類型
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -453,14 +453,14 @@ export default function SchemaEditorColumnList({
           <thead>
             <tr>
               <td className={cn(headerStyle, "w-[20px]")}></td>
-              <th className={cn(headerStyle, "w-[100px]")}>Name</th>
-              <th className={cn(headerStyle, "w-[150px]")}>Type</th>
-              <th className={cn(headerStyle, "w-[150px]")}>Default</th>
-              <th className={cn(headerStyle, "w-[50px]")}>Null</th>
-              <th className={cn(headerStyle)}>Constraint</th>
+              <th className={cn(headerStyle, "w-[100px]")}>名稱</th>
+              <th className={cn(headerStyle, "w-[150px]")}>類型</th>
+              <th className={cn(headerStyle, "w-[150px]")}>預設值</th>
+              <th className={cn(headerStyle, "w-[50px]")}>可為空</th>
+              <th className={cn(headerStyle)}>限制條件</th>
 
               {options.collations.length > 0 && (
-                <th className={cn(headerStyle, "w-[160px]")}>Collation</th>
+                <th className={cn(headerStyle, "w-[160px]")}>定序</th>
               )}
 
               <th className={cn(headerStyle, "w-[30px]")}></th>

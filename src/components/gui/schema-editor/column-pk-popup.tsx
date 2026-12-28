@@ -30,7 +30,7 @@ export default function ColumnPrimaryKeyPopup({
       </PopoverTrigger>
       <PopoverContent>
         <div className="flex flex-col gap-2">
-          <div className="font-semibold text-sm">Primary Key</div>
+          <div className="font-semibold text-sm">主鍵</div>
           <Select
             value={constraint.primaryKeyOrder}
             disabled={disabled}
@@ -43,11 +43,11 @@ export default function ColumnPrimaryKeyPopup({
             }}
           >
             <SelectTrigger className="bg-background">
-              <SelectValue placeholder="Order" />
+              <SelectValue placeholder="排序" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="ASC">ASC</SelectItem>
-              <SelectItem value="DESC">DESC</SelectItem>
+              <SelectItem value="ASC">升冪</SelectItem>
+              <SelectItem value="DESC">降冪</SelectItem>
             </SelectContent>
           </Select>
           <ConflictClauseOptions
@@ -76,7 +76,7 @@ export default function ColumnPrimaryKeyPopup({
               });
             }}
           >
-            Remove Constraint
+            移除限制條件
           </Button>
         </div>
       </PopoverContent>

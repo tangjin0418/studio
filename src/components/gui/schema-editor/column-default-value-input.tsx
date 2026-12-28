@@ -30,10 +30,10 @@ export default function ColumnDefaultValueInput({
     } else if (constraint?.defaultExpression !== undefined) {
       return constraint?.defaultExpression;
     } else if (constraint?.autoIncrement) {
-      return <span>Auto Increment</span>;
+      return <span>自動遞增</span>;
     }
 
-    return <span className="text-gray-500">No Default</span>;
+    return <span className="text-gray-500">無預設值</span>;
   }, [constraint]);
 
   const onAutoIncrementChange = useCallback(
@@ -120,7 +120,7 @@ export default function ColumnDefaultValueInput({
       <PopoverTrigger className="flex h-full w-full">
         <div className="bg-background flex h-full px-2 py-2 text-left text-sm">
           <div className="mr-2 w-[150px] grow overflow-hidden">
-            {display || "EMPTY STRING"}
+            {display || "空字串"}
           </div>
           <div className="flex items-center text-gray-400">
             <ChevronsUpDown size={14} />
@@ -136,7 +136,7 @@ export default function ColumnDefaultValueInput({
               checked={noDefaultValue}
               onCheckedChange={onDefaultValueChange}
             />
-            <Label htmlFor="no-default-value">No Default Value</Label>
+            <Label htmlFor="no-default-value">不使用預設值</Label>
           </div>
           {databaseDriver.getFlags().dialect !== "postgres" && (
             <div className="flex items-center space-x-2">
@@ -146,7 +146,7 @@ export default function ColumnDefaultValueInput({
                 checked={!!constraint?.autoIncrement}
                 onCheckedChange={onAutoIncrementChange}
               />
-              <Label htmlFor="auto-increment">Autoincrement</Label>
+              <Label htmlFor="auto-increment">自動遞增</Label>
             </div>
           )}
           <div className="flex items-center space-x-2">
@@ -156,12 +156,12 @@ export default function ColumnDefaultValueInput({
               checked={constraint?.defaultValue !== undefined}
               onCheckedChange={onCustomValueCheckedChange}
             />
-            <Label htmlFor="custom-value">Custom Value</Label>
+            <Label htmlFor="custom-value">自訂值</Label>
           </div>
           <div className="mt-2 mb-2 flex">
             <Input
               readOnly={disabled}
-              placeholder="Default Value"
+              placeholder="預設值"
               value={constraint?.defaultValue?.toString() ?? ""}
               onChange={onCustomValueChange}
             />
@@ -173,12 +173,12 @@ export default function ColumnDefaultValueInput({
               checked={constraint?.defaultExpression !== undefined}
               onCheckedChange={onExpressionCheckedChange}
             />
-            <Label htmlFor="custom-expression">Custom Expression</Label>
+            <Label htmlFor="custom-expression">自訂運算式</Label>
           </div>
           <div className="mt-2 mb-2 flex">
             <Input
               readOnly={disabled}
-              placeholder="Expression"
+              placeholder="運算式"
               value={constraint?.defaultExpression?.toString() ?? ""}
               onChange={onExpressionValueChange}
             />

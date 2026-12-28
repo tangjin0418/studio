@@ -222,15 +222,15 @@ export default function ExportResultButton({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button variant={"secondary"} onClick={() => setOpen(!open)}>
-          <div className="text-sm">Export</div>
+          <div className="text-sm">匯出</div>
         </Button>
       </PopoverTrigger>
       <PopoverContent className="min-w[550px] w-[550px] p-0">
         <div>
           <div className="flex flex-col gap-2 border-b p-4">
-            <h1 className="text-lg font-bold">Export</h1>
+            <h1 className="text-lg font-bold">匯出</h1>
 
-            <small>Export target</small>
+            <small>匯出目標</small>
 
             <RadioGroup
               className="flex gap-4"
@@ -244,18 +244,18 @@ export default function ExportResultButton({
             >
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="clipboard" id="export-clipboard" />
-                <Label htmlFor="export-clipboard">Copy to clipboard</Label>
+                <Label htmlFor="export-clipboard">複製到剪貼簿</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="file" id="export-file" />
-                <Label htmlFor="export-file">Export to file</Label>
+                <Label htmlFor="export-file">匯出成檔案</Label>
               </div>
             </RadioGroup>
           </div>
 
           <div className="mb-2 flex grow border-b">
             <div className="flex flex-col border-r p-2 px-4">
-              <small>Output format</small>
+              <small>輸出格式</small>
               <RadioGroup
                 className="mt-2 flex flex-col gap-3"
                 defaultValue={exportSetting.format}
@@ -323,7 +323,7 @@ export default function ExportResultButton({
             </div>
             <div className="grow">
               <div className="flex grow flex-col border-b p-2 px-4">
-                <small>Selection</small>
+                <small>選取範圍</small>
                 <div>
                   <RadioGroup
                     className="my-2 gap-3"
@@ -341,7 +341,7 @@ export default function ExportResultButton({
                         htmlFor="export-selection-complete"
                         className="flex-1 font-normal"
                       >
-                        Complete ({data.getAllRows().length} rows)
+                        全部（{data.getAllRows().length} 列）
                       </Label>
                     </div>
                     <div className="flex items-center space-x-2">
@@ -354,7 +354,7 @@ export default function ExportResultButton({
                         htmlFor="export-selection-rows"
                         className="flex-1 font-normal"
                       >
-                        Rows ({selectionCount.rows} rows)
+                        資料列（{selectionCount.rows} 列）
                       </Label>
                     </div>
                     <div className="flex items-center space-x-2">
@@ -367,7 +367,7 @@ export default function ExportResultButton({
                         htmlFor="export-selection-cols"
                         className="flex-1 font-normal"
                       >
-                        Columns ({selectionCount.cols} cols)
+                        欄位（{selectionCount.cols} 欄）
                       </Label>
                     </div>
                     <div className="flex items-center space-x-2">
@@ -380,7 +380,7 @@ export default function ExportResultButton({
                         htmlFor="export-selection-range"
                         className="flex-1 font-normal"
                       >
-                        Ranges
+                        範圍
                       </Label>
                     </div>
 
@@ -401,10 +401,10 @@ export default function ExportResultButton({
                 </div>
               </div>
               <div className="ml-2 flex grow flex-col p-2">
-                <small>Options</small>
+                <small>選項</small>
                 <div className="mt-2 flex flex-col space-y-2">
                   <div className="flex items-center space-x-4">
-                    <span className="w-[120px] text-sm">Field separator:</span>
+                    <span className="w-[120px] text-sm">欄位分隔符：</span>
                     <div className="flex h-[28px] w-[120px] items-center rounded-md bg-white px-3 py-2.5 text-base text-neutral-900 outline outline-1 outline-neutral-200 focus:outline-neutral-400/70 dark:bg-neutral-900 dark:text-white dark:outline-neutral-800 dark:focus:outline-neutral-600">
                       <input
                         disabled={exportSetting.format !== "delimited"}
@@ -424,7 +424,7 @@ export default function ExportResultButton({
                     </div>
                   </div>
                   <div className="flex items-center space-x-4">
-                    <span className="w-[120px] text-sm">Line terminator:</span>
+                    <span className="w-[120px] text-sm">換行字元：</span>
                     <div className="flex h-[28px] w-[120px] items-center rounded-md bg-white px-3 py-2.5 text-base text-neutral-900 outline outline-1 outline-neutral-200 focus:outline-neutral-400/70 dark:bg-neutral-900 dark:text-white dark:outline-neutral-800 dark:focus:outline-neutral-600">
                       <input
                         disabled={exportSetting.format !== "delimited"}
@@ -445,7 +445,7 @@ export default function ExportResultButton({
                   </div>
 
                   <div className="flex items-center space-x-4">
-                    <span className="w-[120px] text-sm">Encloser:</span>
+                    <span className="w-[120px] text-sm">文字包圍符：</span>
                     <div className="flex h-[28px] w-[120px] items-center rounded-md bg-white px-3 py-2.5 text-base text-neutral-900 outline outline-1 outline-neutral-200 focus:outline-neutral-400/70 dark:bg-neutral-900 dark:text-white dark:outline-neutral-800 dark:focus:outline-neutral-600">
                       <input
                         disabled={exportSetting.format !== "delimited"}
@@ -465,7 +465,7 @@ export default function ExportResultButton({
                     </div>
                   </div>
                   <div className="flex items-center space-x-4">
-                    <span className="w-[120px] text-sm">NULL Value:</span>
+                    <span className="w-[120px] text-sm">NULL 值：</span>
                     <div className="flex h-[28px] w-[120px] items-center rounded-md bg-white px-3 py-2.5 text-base text-neutral-900 outline outline-1 outline-neutral-200 focus:outline-neutral-400/70 dark:bg-neutral-900 dark:text-white dark:outline-neutral-800 dark:focus:outline-neutral-600">
                       <input
                         type="text"

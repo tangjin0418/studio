@@ -52,13 +52,13 @@ function SnippetRow({
     return (
       <div className="p-4 text-sm">
         <LucideLoader className="animate-spin" />
-        <p>Loading...</p>
+        <p>載入中…</p>
       </div>
     );
   }
 
   if (data.rows.length === 0) {
-    return <div>Data not found</div>;
+    return <div>找不到資料</div>;
   }
 
   return (

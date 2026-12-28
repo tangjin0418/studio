@@ -33,10 +33,10 @@ function ConfirmDialog({
       }}
     >
       <DialogContent>
-        <DialogTitle>Are you sure?</DialogTitle>
+        <DialogTitle>確定嗎？</DialogTitle>
 
         <div className="text-sm">
-          You are about to drop the following tables.
+          即將刪除下列資料表。
           <div className="my-2 flex flex-wrap gap-2 font-mono">
             {selectedItems.map((t) => (
               <div className="bg-muted rounded p-1" key={t.name}>
@@ -47,10 +47,10 @@ function ConfirmDialog({
           <p className="text-primary my-2 mt-8 font-serif text-2xl">
             ln(x) + e<sup>x-1</sup> - cos(x) = 0
           </p>
-          <p className="my-2">Solve this equaltion or type confirm</p>
+          <p className="my-2">請解出算式或輸入 confirm</p>
           <Input
             className="bg-surface"
-            placeholder="Type confirm"
+            placeholder="輸入 confirm"
             value={confirmText}
             onKeyDown={(e) => {
               if (e.key === "Enter" && confirmText === "confirm") {
@@ -127,28 +127,28 @@ export default function MassDropTableTab() {
       for (const item of items) {
         if (operationType === "drop") {
           try {
-            statusList = { ...statusList, [item.name]: "Dropping..." };
+            statusList = { ...statusList, [item.name]: "刪除中…" };
             setItemStatusList(statusList);
 
             await databaseDriver.dropTable(currentSchemaName, item.name);
 
-            statusList = { ...statusList, [item.name]: "Dropped" };
+            statusList = { ...statusList, [item.name]: "已刪除" };
             setItemStatusList(statusList);
           } catch {
-            statusList = { ...statusList, [item.name]: "Failed" };
+            statusList = { ...statusList, [item.name]: "失敗" };
             setItemStatusList(statusList);
           }
         } else if (operationType === "empty") {
           try {
-            statusList = { ...statusList, [item.name]: "Emptying..." };
+            statusList = { ...statusList, [item.name]: "清空中…" };
             setItemStatusList(statusList);
 
             await databaseDriver.emptyTable(currentSchemaName, item.name);
 
-            statusList = { ...statusList, [item.name]: "Emptied" };
+            statusList = { ...statusList, [item.name]: "已清空" };
             setItemStatusList(statusList);
           } catch {
-            statusList = { ...statusList, [item.name]: "Failed" };
+            statusList = { ...statusList, [item.name]: "失敗" };
             setItemStatusList(statusList);
           }
         }
@@ -166,7 +166,7 @@ export default function MassDropTableTab() {
       const status = itemStatusList[t.name] || "";
       let statusIcon: ReactElement | null = null;
 
-      if (status === "Failed")
+      if (status === "失敗")
         statusIcon = (
           <XCircle size={16} className="mr-2 inline-block text-red-500" />
         );
@@ -174,7 +174,7 @@ export default function MassDropTableTab() {
         statusIcon = (
           <Spinner size={16} className="mr-2 inline-block animate-spin" />
         );
-      else if (status === "Dropped" || status === "Emptied")
+      else if (status === "已刪除" || status === "已清空")
         statusIcon = (
           <Check size={16} className="mr-2 inline-block text-green-500" />
         );
@@ -226,12 +226,12 @@ export default function MassDropTableTab() {
             <ToolbarButton
               disabled={selectedItems.length === 0 || completed}
               icon={<Trash size={16} className="text-red-500" />}
-              text="Drop Selected Table"
+              text="刪除所選資料表"
               onClick={dropSelectedTableClicked}
               destructive
             />
             <ToolbarButton
-              text="Empty Selected Table"
+              text="清空所選資料表"
               disabled={selectedItems.length === 0 || completed}
               onClick={emptySelectedTableClicked}
               destructive
@@ -243,8 +243,8 @@ export default function MassDropTableTab() {
       <div className="relative flex-1 overflow-scroll">
         <SelectableTable
           headers={[
-            { key: "name", text: "Name", width: "300px" },
-            { key: "type", text: "Type", width: "100px" },
+            { key: "name", text: "名稱", width: "300px" },
+            { key: "type", text: "類型", width: "100px" },
             { key: "status", text: "" },
           ]}
           items={currentSchema}

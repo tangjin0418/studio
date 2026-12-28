@@ -86,7 +86,7 @@ export default function QueryWindow({
   const { changeCurrentTab } = useTabsContext();
 
   const [namespaceName, setNamespaceName] = useState(
-    initialNamespace ?? "Unsaved Query"
+    initialNamespace ?? "未儲存的查詢"
   );
   const [savedKey, setSavedKey] = useState<string | undefined>(initialSavedKey);
   const [placeholders, setPlaceholders] = useState<Record<string, string>>({});
@@ -177,7 +177,7 @@ export default function QueryWindow({
             { name: "tokenize_mismatch", data: { token, finalStatements } },
           ]);
 
-          toast.error("Failed to tokenize SQL statement");
+          toast.error("無法解析 SQL 陳述式");
 
           return;
         }
@@ -190,7 +190,7 @@ export default function QueryWindow({
           variables.length > 0 &&
           variables.some((p) => placeholders[p] === "")
         ) {
-          toast.error("Please fill in all placeholders");
+          toast.error("請填寫所有參數欄位");
           return;
         }
 
@@ -269,7 +269,7 @@ export default function QueryWindow({
           component: <ExplainResultTab data={queryResult.result} />,
           key: "explain_" + queryResult.order,
           identifier: "explain_" + queryResult.order,
-          title: "Explain (Visual)",
+          title: "視覺化執行計畫",
           icon: LucideMessageSquareWarning,
         });
       }
@@ -279,7 +279,7 @@ export default function QueryWindow({
         key: "query_" + queryResult.order,
         identifier: "query_" + queryResult.order,
         title:
-          `${getSingleTableName(queryResult.sql) ?? "Query " + (queryResult.order + 1)}` +
+          `${getSingleTableName(queryResult.sql) ?? "查詢 " + (queryResult.order + 1)}` +
           ` (${queryResult.result.rows.length}x${queryResult.result.headers.length})`,
         icon: LucideGrid,
       });
@@ -289,7 +289,7 @@ export default function QueryWindow({
       queryTabs.push({
         key: "summary",
         identifier: "summary",
-        title: "Summary",
+        title: "摘要",
         icon: LucideMessageSquareWarning,
         component: (
           <div className="h-full w-full overflow-x-hidden overflow-y-auto">
@@ -353,10 +353,10 @@ export default function QueryWindow({
               <input
                 onBlur={(e) => {
                   changeCurrentTab({
-                    title: e.currentTarget.value || "Unnamed Query",
+                    title: e.currentTarget.value || "未命名查詢",
                   });
                 }}
-                placeholder="Please name your query"
+                placeholder="請輸入查詢名稱"
                 spellCheck="false"
                 className="focus:border-secondary-foreground absolute top-0 right-0 bottom-0 left-0 rounded bg-transparent p-1 text-sm font-semibold outline-hidden"
                 value={name}
@@ -384,7 +384,7 @@ export default function QueryWindow({
                   )}
                 >
                   <LucidePlay className="mr-2 h-4 w-4" />
-                  Run
+                  執行
                 </button>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
@@ -399,14 +399,14 @@ export default function QueryWindow({
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
                     <DropdownMenuItem onClick={() => onRunClicked()}>
-                      Run Current Statement
+                      執行目前陳述式
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => onRunClicked(true)}>
-                      Run All Statements
+                      執行全部陳述式
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={() => onRunClicked(false, true)}>
-                      Explain Current Statement
+                      分析目前陳述式
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -460,7 +460,7 @@ export default function QueryWindow({
                     onClick={onFormatClicked}
                     className="text-neutral-800 dark:text-neutral-200"
                   >
-                    Format
+                    格式化
                   </Button>
                 </TooltipTrigger>
                 <TooltipContent className="p-4">
@@ -469,7 +469,7 @@ export default function QueryWindow({
                       {KEY_BINDING.format.toString()}
                     </span>
                   </p>
-                  <p>Format SQL queries for readability</p>
+                  <p>格式化 SQL，提升可讀性</p>
                 </TooltipContent>
               </Tooltip>
             </div>

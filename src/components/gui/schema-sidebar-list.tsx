@@ -170,10 +170,10 @@ export default function SchemaList({ search }: Readonly<SchemaListProps>) {
 
   const exportFormats = useMemo(() => {
     return [
-      { title: "Export as CSV", format: "csv" },
-      { title: "Export as Excel", format: "xlsx" },
-      { title: "Export as JSON", format: "json" },
-      { title: "Export as SQL INSERT", format: "sql" },
+      { title: "匯出為 CSV", format: "csv" },
+      { title: "匯出為 Excel", format: "xlsx" },
+      { title: "匯出為 JSON", format: "json" },
+      { title: "匯出為 SQL INSERT", format: "sql" },
     ];
   }, []);
 
@@ -184,10 +184,10 @@ export default function SchemaList({ search }: Readonly<SchemaListProps>) {
       const schemaName = item?.schemaName ?? currentSchemaName;
 
       const createMenuSection = {
-        title: "Create",
+        title: "建立",
         sub: [
           databaseDriver.getFlags().supportCreateUpdateTable && {
-            title: "Create Table",
+            title: "建立資料表",
             onClick: () => {
               scc.tabs.openBuiltinSchema({
                 schemaName: item?.schemaName ?? currentSchemaName,
@@ -202,7 +202,7 @@ export default function SchemaList({ search }: Readonly<SchemaListProps>) {
         ? [
             isTable && databaseDriver.getFlags().supportCreateUpdateTable
               ? {
-                  title: "Edit Table",
+                  title: "編輯資料表",
                   onClick: () => {
                     scc.tabs.openBuiltinSchema({
                       schemaName: item?.schemaName ?? currentSchemaName,
@@ -218,7 +218,7 @@ export default function SchemaList({ search }: Readonly<SchemaListProps>) {
       const exportSection =
         isTable && selectedName
           ? {
-              title: "Export Table",
+              title: "匯出資料表",
               sub: exportFormats.map(({ title, format }) => ({
                 title,
                 onClick: async () => {
@@ -238,7 +238,7 @@ export default function SchemaList({ search }: Readonly<SchemaListProps>) {
       return [
         createMenuSection,
         {
-          title: "Copy Name",
+          title: "複製名稱",
           disabled: !selectedName,
           onClick: () => {
             window.navigator.clipboard.writeText(selectedName ?? "");
@@ -252,7 +252,7 @@ export default function SchemaList({ search }: Readonly<SchemaListProps>) {
         ...modificationSection,
         modificationSection.length > 0 ? { separator: true } : undefined,
 
-        { title: "Refresh", onClick: () => refresh() },
+        { title: "重新整理", onClick: () => refresh() },
       ].filter(Boolean) as OpenContextMenuList;
     },
     [refresh, databaseDriver, currentSchemaName, extensions, exportFormats]

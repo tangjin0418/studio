@@ -42,7 +42,7 @@ export default function RenameNamespaceDialog({
           })
           .finally(() => setLoading(false));
       } else {
-        setError("The namespace name must be at least 3 characters long");
+        setError("命名空間名稱至少需要 3 個字元");
       }
     }
   }, [docDriver, namespace, onComplete, onClose, value]);
@@ -55,13 +55,13 @@ export default function RenameNamespaceDialog({
       }}
     >
       <DialogContent>
-        <DialogTitle>Rename Namespace</DialogTitle>
+        <DialogTitle>重新命名命名空間</DialogTitle>
         <DialogDescription>
           A namespace is similar to a folder that groups your work together. It
           helps you organize and arrange your queries
         </DialogDescription>
         <Input
-          placeholder="Please enter namespace"
+          placeholder="請輸入命名空間名稱"
           autoFocus
           value={namespace}
           onChange={(e) => setNamespace(e.currentTarget.value)}
@@ -69,7 +69,7 @@ export default function RenameNamespaceDialog({
         {error && <div className="-mt-2 text-xs text-red-500">{error}</div>}
         <DialogFooter>
           <Button onClick={onRenameNamespace} disabled={loading}>
-            Save
+            儲存
           </Button>
         </DialogFooter>
       </DialogContent>

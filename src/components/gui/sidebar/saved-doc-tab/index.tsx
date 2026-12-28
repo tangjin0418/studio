@@ -157,7 +157,7 @@ export default function SavedDocTab() {
 
       <div className="flex grow flex-col">
         <div className="mx-2 mb-5 flex items-center justify-between px-2 pt-4">
-          <h1 className="text-primary text-xl font-medium">Queries</h1>
+          <h1 className="text-primary text-xl font-medium">查詢</h1>
 
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
@@ -212,14 +212,14 @@ export default function SavedDocTab() {
               menu = [
                 ...menu,
                 {
-                  title: "Rename",
+                  title: "重新命名",
                   disabled: !item,
                   onClick: () => {
                     if (item) setNamespaceToRename(item.data.data);
                   },
                 },
                 {
-                  title: "Remove",
+                  title: "移除",
                   icon: LucideTrash,
                   destructive: true,
                   disabled: !item,
@@ -232,7 +232,7 @@ export default function SavedDocTab() {
               menu = [
                 ...menu,
                 {
-                  title: "Remove",
+                  title: "移除",
                   onClick: () => {
                     if (item) {
                       setDocToRemove(item.data.data as SavedDocData);

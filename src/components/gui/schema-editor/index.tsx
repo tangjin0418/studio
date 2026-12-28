@@ -83,7 +83,7 @@ export default function SchemaEditor({
             size={"sm"}
           >
             <LucideSave className="mr-2 h-4 w-4" />
-            Save
+            儲存
           </Button>
           <Button
             size={"sm"}
@@ -116,7 +116,7 @@ export default function SchemaEditor({
               </div>
             </PopoverTrigger>
             <PopoverContent style={{ width: 500 }}>
-              <div className="mb-1 text-xs font-semibold">SQL Preview</div>
+              <div className="mb-1 text-xs font-semibold">SQL 預覽</div>
               <div style={{ maxHeight: 400 }} className="overflow-y-auto">
                 <CodePreview code={previewScript} />
               </div>
@@ -138,7 +138,7 @@ export default function SchemaEditor({
                   variant={"outline"}
                   size="sm"
                   onClick={() => {
-                    toast.success("Copied create script successfully");
+                    toast.success("已複製建立指令。");
                     window.navigator.clipboard.writeText(
                       value.createScript ?? ""
                     );
@@ -160,9 +160,9 @@ export default function SchemaEditor({
 
         <div className="mx-3 mt-3 mb-4 ml-5 flex items-center gap-2">
           <div>
-            <div className="mb-1 text-xs font-medium">Table Name</div>
+            <div className="mb-1 text-xs font-medium">資料表名稱</div>
             <Input
-              placeholder="Table Name"
+              placeholder="資料表名稱"
               value={value.name.new ?? value.name.old ?? ""}
               onChange={(e) => {
                 onChange({
@@ -177,7 +177,7 @@ export default function SchemaEditor({
             />
           </div>
           <div>
-            <div className="mb-1 text-xs font-medium">Schema</div>
+            <div className="mb-1 text-xs font-medium">結構</div>
             <SchemaNameSelect
               readonly={!isCreateScript}
               value={value.schemaName}

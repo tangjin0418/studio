@@ -54,7 +54,7 @@ export default function useTableResultContextMenu({
           };
         }),
         {
-          title: "Insert Value",
+          title: "插入值",
           disabled: !hasFocus,
           subWidth: 200,
           sub: [
@@ -74,7 +74,7 @@ export default function useTableResultContextMenu({
             {
               title: (
                 <div className="flex flex-col">
-                  <span className="text-xs text-gray-500">Unix Timestamp</span>
+                  <span className="text-xs text-gray-500">Unix 時間戳</span>
                   <span>{timestamp}</span>
                 </div>
               ),
@@ -97,10 +97,10 @@ export default function useTableResultContextMenu({
           ],
         },
         {
-          title: "Open With",
+          title: "開啟方式",
           sub: [
             {
-              title: "Full Text Editor",
+              title: "全文編輯器",
               onClick: () => {
                 const focusValue = state.getFocusValue();
                 if (typeof focusValue === "string") {
@@ -117,7 +117,7 @@ export default function useTableResultContextMenu({
               },
             },
             {
-              title: "JSON Editor",
+              title: "JSON 編輯器",
               onClick: () => {
                 const focusValue = state.getFocusValue();
                 if (typeof focusValue === "string") {
@@ -139,14 +139,14 @@ export default function useTableResultContextMenu({
           separator: true,
         },
         {
-          title: "Copy Cell Value",
+          title: "複製儲存格內容",
           shortcut: KEY_BINDING.copy.toString(),
           onClick: () => {
             copyCallback(state);
           },
         },
         {
-          title: "Paste",
+          title: "貼上",
           shortcut: KEY_BINDING.paste.toString(),
           onClick: () => {
             pasteCallback(state);
@@ -156,10 +156,10 @@ export default function useTableResultContextMenu({
           separator: true,
         },
         {
-          title: "Copy Row As",
+          title: "複製資料列為",
           sub: [
             {
-              title: "Copy as Excel",
+              title: "複製為 Excel",
               onClick: () => {
                 if (state.getSelectedRowCount() > 0) {
                   window.navigator.clipboard.writeText(
@@ -169,7 +169,7 @@ export default function useTableResultContextMenu({
               },
             },
             {
-              title: "Copy as Json",
+              title: "複製為 JSON",
               onClick: () => {
                 const headers = state
                   .getHeaders()
@@ -183,7 +183,7 @@ export default function useTableResultContextMenu({
               },
             },
             {
-              title: "Copy as INSERT SQL",
+              title: "複製為 INSERT SQL",
               onClick: () => {
                 const headers = state
                   .getHeaders()
@@ -192,7 +192,7 @@ export default function useTableResultContextMenu({
                 if (state.getSelectedRowCount() > 0) {
                   window.navigator.clipboard.writeText(
                     exportRowsToSqlInsert(
-                      tableName ?? "UnknownTable",
+                      tableName ?? "未知資料表",
                       headers,
                       state.getSelectedRowsArray()
                     )
@@ -207,27 +207,27 @@ export default function useTableResultContextMenu({
           : [
               { separator: true },
               {
-                title: "Insert row",
+                title: "插入資料列",
                 icon: LucidePlus,
                 onClick: () => {
                   data.insertNewRow();
                 },
               },
               {
-                title: "Duplicate row without keys",
+                title: "複製資料列（不含鍵值）",
                 onClick: () => {
                   TableStateActions.duplicateRowWithoutKey(state);
                 },
               },
               {
-                title: "Duplicate row with keys",
+                title: "複製資料列（含鍵值）",
                 onClick: () => {
                   TableStateActions.duplicateRow(state);
                 },
               },
               { separator: true },
               {
-                title: "Delete selected row(s)",
+                title: "刪除所選資料列",
                 icon: LucideTrash2,
                 onClick: () => {
                   data.getSelectedRowIndex().forEach((index) => {

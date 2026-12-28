@@ -19,14 +19,14 @@ export default function ConflictClauseOptions({
   return (
     <Select value={value} onValueChange={onChange}>
       <SelectTrigger className="bg-background" disabled={disabled}>
-        <SelectValue placeholder="Conflict" />
+        <SelectValue placeholder="衝突處理" />
       </SelectTrigger>
       <SelectContent>
-        <SelectItem value="ROLLBACK">Rollback</SelectItem>
-        <SelectItem value="ABORT">Abort</SelectItem>
-        <SelectItem value="FAIL">Fail</SelectItem>
-        <SelectItem value="IGNORE">Ignore</SelectItem>
-        <SelectItem value="REPLACE">Replace</SelectItem>
+        <SelectItem value="ROLLBACK">回復</SelectItem>
+        <SelectItem value="ABORT">中止</SelectItem>
+        <SelectItem value="FAIL">失敗</SelectItem>
+        <SelectItem value="IGNORE">忽略</SelectItem>
+        <SelectItem value="REPLACE">取代</SelectItem>
       </SelectContent>
     </Select>
   );

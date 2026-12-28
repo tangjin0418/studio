@@ -37,7 +37,7 @@ export default function CreateNamespaceDialog({
             setError((e as Error).message);
           });
       } else {
-        setError("The namespace name must be at least 3 characters long");
+        setError("命名空間名稱至少需要 3 個字元");
       }
     }
   }, [docDriver, namespace, onCreated, onClose]);
@@ -50,7 +50,7 @@ export default function CreateNamespaceDialog({
       }}
     >
       <DialogContent>
-        <DialogTitle>Create Namespace</DialogTitle>
+        <DialogTitle>建立命名空間</DialogTitle>
 
         <DialogDescription>
           A namespace is similar to a folder that groups your work together. It
@@ -58,7 +58,7 @@ export default function CreateNamespaceDialog({
         </DialogDescription>
 
         <Input
-          placeholder="Please enter namespace"
+          placeholder="請輸入命名空間名稱"
           autoFocus
           value={namespace}
           onChange={(e) => setNamespace(e.currentTarget.value)}
@@ -67,7 +67,7 @@ export default function CreateNamespaceDialog({
         {error && <div className="-mt-2 text-xs text-red-500">{error}</div>}
 
         <DialogFooter>
-          <Button onClick={onCreateNamespace}>Create</Button>
+          <Button onClick={onCreateNamespace}>建立</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

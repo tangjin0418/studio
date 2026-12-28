@@ -135,7 +135,7 @@ function ColumnForeignKey({
     <>
       <td className="border p-2">
         <LucideArrowUpRight className="mr-2 inline h-4 w-4" />
-        Foreign Key
+        外鍵
       </td>
       <td className="border">
         <TableCombobox
@@ -193,7 +193,7 @@ function ColumnPrimaryKey({
     <>
       <td className="border p-2">
         <LucideKeySquare className="mr-2 inline h-4 w-4" />
-        Primary Key
+        主鍵
       </td>
       <td className="border" colSpan={2}>
         <div className="flex gap-2 p-1 px-2">
@@ -235,7 +235,7 @@ function ColumnUnique({
     <>
       <td className="border p-2">
         <LucideFingerprint className="mr-2 inline h-4 w-4" />
-        Unique
+        唯一
       </td>
       <td className="border" colSpan={2}>
         <div className="flex gap-2 p-1 px-2">
@@ -426,7 +426,7 @@ export default function SchemaEditorConstraintList({
       <table className="w-full">
         <thead>
           <tr>
-            <th className={cn(headerClassName, "w-[175px]")}>Constraints</th>
+            <th className={cn(headerClassName, "w-[175px]")}>限制條件</th>
             <th className={cn(headerClassName, "w-[200px]")}></th>
             <th className={headerClassName}></th>
             <th className={cn(headerClassName, "w-[30px]")}></th>
@@ -462,7 +462,7 @@ export default function SchemaEditorConstraintList({
                         newConstraint({ primaryKey: true });
                       }}
                     >
-                      Primary Key
+                      主鍵
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       inset
@@ -470,7 +470,7 @@ export default function SchemaEditorConstraintList({
                         newConstraint({ unique: true });
                       }}
                     >
-                      Unique
+                      唯一
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       inset
@@ -478,7 +478,7 @@ export default function SchemaEditorConstraintList({
                         newConstraint({ checkExpression: "" });
                       }}
                     >
-                      Check Constraint
+                      檢查限制
                     </DropdownMenuItem>
                     <DropdownMenuItem
                       inset
@@ -490,7 +490,7 @@ export default function SchemaEditorConstraintList({
                         });
                       }}
                     >
-                      Foreign Key
+                      外鍵
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>

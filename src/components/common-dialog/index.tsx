@@ -110,7 +110,7 @@ export function CommonDialogProvider({ children }: PropsWithChildren) {
                         if (e instanceof Error) {
                           setErrorMessage(e.message);
                         } else {
-                          setErrorMessage("An error occurred");
+                          setErrorMessage("發生錯誤");
                         }
                       })
                       .finally(() => {
@@ -133,7 +133,7 @@ export function CommonDialogProvider({ children }: PropsWithChildren) {
                   hideDialog();
                 }}
               >
-                Close
+                關閉
               </Button>
             </DialogFooter>
           </DialogContent>

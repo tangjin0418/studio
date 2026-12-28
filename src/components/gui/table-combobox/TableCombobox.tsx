@@ -34,7 +34,7 @@ export default function TableCombobox({
       <PopoverTrigger asChild disabled={disabled}>
         {borderless ? (
           <div className="flex w-full items-center justify-between px-2">
-            {value ?? "No table selected"}
+            {value ?? "未選擇資料表"}
             <ChevronsUpDown className="ml-2 h-3 w-3 shrink-0 opacity-50" />
           </div>
         ) : (
@@ -44,16 +44,16 @@ export default function TableCombobox({
               "flex w-full justify-between"
             )}
           >
-            {value || "No table selected"}
+            {value || "未選擇資料表"}
             <ChevronsUpDown className="ml-2 h-3 w-3 shrink-0 opacity-50" />
           </div>
         )}
       </PopoverTrigger>
       <PopoverContent className="w-[250px] p-0">
         <Command>
-          <CommandInput placeholder="Search table name..." />
+          <CommandInput placeholder="搜尋資料表名稱…" />
 
-          <CommandEmpty>No table found.</CommandEmpty>
+          <CommandEmpty>找不到資料表。</CommandEmpty>
           <CommandGroup className="max-h-[250px] overflow-y-auto">
             {(schema[schemaName] ?? []).map((table) => (
               <CommandItem

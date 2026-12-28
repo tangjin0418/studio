@@ -60,20 +60,20 @@ export default function RemoveNamespaceDialog({
       }}
     >
       <DialogContent>
-        <DialogTitle>Delete {`"${value.name}"`}</DialogTitle>
+        <DialogTitle>刪除「{value.name}」</DialogTitle>
         <DialogDescription>
-          Are you sure you want to delete <strong>{value.name}</strong>
+          確定要刪除 <strong>{value.name}</strong> 嗎？
         </DialogDescription>
         <DialogFooter>
           <Button variant="secondary" onClick={onClose} disabled={loading}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="destructive"
             disabled={loading}
             onClick={onDeleteClicked}
           >
-            Delete
+            刪除
           </Button>
         </DialogFooter>
       </DialogContent>

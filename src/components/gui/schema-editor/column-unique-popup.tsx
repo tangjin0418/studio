@@ -23,7 +23,7 @@ export default function ColumnUniquePopup({
       </PopoverTrigger>
       <PopoverContent>
         <div className="flex flex-col gap-2">
-          <div className="font-semibold text-sm">Unique</div>
+          <div className="font-semibold text-sm">唯一</div>
           <ConflictClauseOptions
             value={constraint.uniqueConflict}
             disabled={disabled}
@@ -49,7 +49,7 @@ export default function ColumnUniquePopup({
               });
             }}
           >
-            Remove Constraint
+            移除限制條件
           </Button>
         </div>
       </PopoverContent>

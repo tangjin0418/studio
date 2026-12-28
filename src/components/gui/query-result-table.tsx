@@ -177,7 +177,7 @@ export default function ResultTable({
             ) : (
               <LucidePin className="mr-2 h-4 w-4" />
             )}
-            {header.sticky ? "Unpin Header" : "Pin Header"}
+            {header.sticky ? "取消固定欄位標題" : "固定欄位標題"}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem

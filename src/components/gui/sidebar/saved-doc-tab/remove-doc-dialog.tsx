@@ -45,20 +45,20 @@ export default function RemoveDocDialog({ doc, onClose, onComplete }: Props) {
       }}
     >
       <DialogContent>
-        <DialogTitle>Delete {`"${doc.name}"`}</DialogTitle>
+        <DialogTitle>刪除「{doc.name}」</DialogTitle>
         <DialogDescription>
-          Are you sure you want to delete <strong>{doc.name}</strong>
+          確定要刪除 <strong>{doc.name}</strong> 嗎？
         </DialogDescription>
         <DialogFooter>
           <Button variant="secondary" onClick={onClose} disabled={loading}>
-            Cancel
+            取消
           </Button>
           <Button
             variant="destructive"
             disabled={loading}
             onClick={onDeleteClicked}
           >
-            Delete
+            刪除
           </Button>
         </DialogFooter>
       </DialogContent>

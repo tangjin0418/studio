@@ -40,10 +40,10 @@ export default function DatabaseGui() {
   const { currentSchemaName } = useSchema();
   const [tabs, setTabs] = useState<WindowTabItemProps[]>(() => [
     {
-      title: "Query",
+      title: "查詢",
       identifier: "query",
       key: "query",
-      component: <QueryWindow initialName="Query" />,
+      component: <QueryWindow initialName="查詢" />,
       icon: Binoculars,
       type: "query",
     },
@@ -133,21 +133,21 @@ export default function DatabaseGui() {
     return [
       {
         key: "database",
-        name: "Schema",
+        name: "結構",
         content: <SchemaView />,
         icon: <Table weight="light" size={24} />,
       },
       docDriver
         ? {
             key: "saved",
-            name: "Queries",
+            name: "查詢",
             content: <SavedDocTab />,
             icon: <Binoculars weight="light" size={24} />,
           }
         : undefined,
       {
         key: "tools",
-        name: "Tools",
+        name: "工具",
         content: <ToolSidebar />,
         icon: <GearSix weight="light" size={24} />,
       },
@@ -158,14 +158,14 @@ export default function DatabaseGui() {
   const tabSideMenu = useMemo(() => {
     return [
       {
-        text: "New Query",
+        text: "新增查詢",
         onClick: () => {
           scc.tabs.openBuiltinQuery({});
         },
       },
       databaseDriver.getFlags().supportCreateUpdateTable
         ? {
-            text: "New Table",
+            text: "新增資料表",
             onClick: () => {
               scc.tabs.openBuiltinSchema({ schemaName: currentSchemaName });
             },

@@ -30,12 +30,12 @@ export default function ColumnGeneratingPopup({
       </PopoverTrigger>
       <PopoverContent>
         <div className="flex flex-col gap-2">
-          <div className="font-semibold text-sm">Generating Function</div>
+          <div className="font-semibold text-sm">產生欄位函式</div>
 
           <Textarea
             rows={4}
             disabled={disabled}
-            placeholder="Generate Expression"
+            placeholder="產生運算式"
             className="font-mono bg-background"
             onChange={(e) => {
               onChange({
@@ -58,11 +58,11 @@ export default function ColumnGeneratingPopup({
             }}
           >
             <SelectTrigger className="bg-background">
-              <SelectValue placeholder="Select datatype" />
+              <SelectValue placeholder="選擇資料型別" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="VIRTUAL">Virtual</SelectItem>
-              <SelectItem value="STORED">Stored</SelectItem>
+              <SelectItem value="VIRTUAL">虛擬</SelectItem>
+              <SelectItem value="STORED">儲存</SelectItem>
             </SelectContent>
           </Select>
 
@@ -80,7 +80,7 @@ export default function ColumnGeneratingPopup({
               });
             }}
           >
-            Remove Constraint
+            移除限制條件
           </Button>
         </div>
       </PopoverContent>

@@ -94,7 +94,7 @@ export default function SaveDocButton({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
-        <DropdownMenuLabel>Where do you want to save to?</DropdownMenuLabel>
+        <DropdownMenuLabel>要儲存到哪裡？</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {namespaceList.map((n) => {
           return (

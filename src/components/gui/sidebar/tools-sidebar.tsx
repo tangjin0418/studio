@@ -7,14 +7,14 @@ export default function SettingSidebar() {
   return (
     <div className="flex flex-col grow p-2">
       <ListButtonItem
-        text="Relational Diagram"
+        text="關聯圖"
         onClick={() => {
           scc.tabs.openBuiltinERD({});
         }}
         icon={TreeStructure}
       />
       <ListButtonItem
-        text="Drop & Empty Multiple Tables"
+        text="刪除或清空多個資料表"
         onClick={() => {
           scc.tabs.openBuiltinMassDropTable({});
         }}

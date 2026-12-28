@@ -81,7 +81,7 @@ export function ChangeLogger({ limit = 20 }: ChangeLoggerProps) {
     return () => store.setState({ onNodesChange: undefined });
   }, [handleNodeChanges, store]);
 
-  const NoChanges = () => <div>No Changes Triggered</div>;
+  const NoChanges = () => <div>沒有觸發任何變更</div>;
 
   return (
     <>

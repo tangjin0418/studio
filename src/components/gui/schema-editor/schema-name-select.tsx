@@ -40,15 +40,15 @@ export default function SchemaNameSelect({
           className="w-[200px] justify-between"
           disabled={readonly}
         >
-          {value || "Select schema"}
+          {value || "選擇結構"}
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0">
         <Command>
-          <CommandInput placeholder="Search schema" />
+          <CommandInput placeholder="搜尋結構" />
           <CommandList>
-            <CommandEmpty>No matched schema</CommandEmpty>
+            <CommandEmpty>找不到符合的結構</CommandEmpty>
             <CommandGroup>
               {Object.keys(schema).map((s) => (
                 <CommandItem

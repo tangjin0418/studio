@@ -56,9 +56,9 @@ export default function ColumnListEditor({
           </PopoverTrigger>
           <PopoverContent className="w-[250px] p-0">
             <Command>
-              <CommandInput placeholder="Search column name..." />
+              <CommandInput placeholder="搜尋欄位名稱…" />
 
-              <CommandEmpty>No column found.</CommandEmpty>
+              <CommandEmpty>找不到欄位。</CommandEmpty>
               <CommandGroup className="max-h-[250px] overflow-y-auto">
                 {columns
                   .filter((c) => !value.includes(c))

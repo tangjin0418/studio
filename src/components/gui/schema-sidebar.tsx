@@ -29,7 +29,7 @@ export default function SchemaView() {
 
     if (flags.supportCreateUpdateTable) {
       items.push({
-        title: "Create Table",
+        title: "建立資料表",
         key: "create-table",
         onClick: () => {
           scc.tabs.openBuiltinSchema({ schemaName: currentSchemaName });
@@ -39,7 +39,7 @@ export default function SchemaView() {
 
     if (flags.supportCreateUpdateDatabase) {
       items.push({
-        title: "Create Database/Schema",
+        title: "建立資料庫／結構",
         key: "create-schema",
         onClick: () => {
           setIsCreateSchema(true);
@@ -107,7 +107,7 @@ export default function SchemaView() {
 
       <div className="flex flex-col p-4 pb-2">
         <div className="mb-5 flex items-center justify-between">
-          <h1 className="text-primary text-xl font-medium">Tables</h1>
+          <h1 className="text-primary text-xl font-medium">資料表</h1>
           {activatorButton}
         </div>
 
@@ -122,7 +122,7 @@ export default function SchemaView() {
             type="text"
             className="h-full flex-1 grow bg-transparent p-2 pr-2 pl-2 text-sm font-light outline-hidden placeholder:text-neutral-500"
             value={search}
-            placeholder="Search tables"
+            placeholder="搜尋資料表"
             onChange={(e) => {
               setSearch(e.currentTarget.value);
             }}

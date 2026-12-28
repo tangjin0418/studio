@@ -27,8 +27,8 @@ export function QueryPlaceholder({
         <table className="w-full border-separate border-spacing-0 text-sm">
           <thead className="sticky top-0">
             <tr className="h-[35px] bg-secondary text-xs">
-              <th className="border-r px-2 text-left">Variables</th>
-              <th className="px-2 text-left">Value</th>
+              <th className="border-r px-2 text-left">變數</th>
+              <th className="px-2 text-left">值</th>
             </tr>
           </thead>
           <tbody>
@@ -39,7 +39,7 @@ export function QueryPlaceholder({
                   <input
                     type="text"
                     className="h-full w-full border-0 bg-inherit font-mono outline-hidden"
-                    placeholder="Please fill your value"
+                    placeholder="請輸入值"
                     value={value ?? ""}
                     onChange={(e) => {
                       const newValue = e.currentTarget.value;
@@ -68,7 +68,7 @@ export function QueryPlaceholder({
               <div className="h-2 w-2 animate-ping rounded-full bg-red-500"></div>
             </div>
           )}
-          Variables
+          變數
           <span className="ml-1 text-xs">
             {placeholderCount - emptyPlaceholderCount} / {placeholderCount}
           </span>
@@ -78,9 +78,8 @@ export function QueryPlaceholder({
         {placeholderTable}
 
         <p className="mt-2 text-sm">
-          Use <span className="bg-muted font-mono">&apos;&apos;</span> for an
-          empty string. If the value is a number, it will automatically be cast
-          to a number. To specify a numeric string, wrap it in single quote.
+          空字串請使用 <span className="bg-muted font-mono">&apos;&apos;</span>。
+          數值會自動轉換成數字；若要輸入數字字串，請以單引號包住。
         </p>
       </PopoverContent>
     </Popover>

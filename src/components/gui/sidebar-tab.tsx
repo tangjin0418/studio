@@ -87,7 +87,7 @@ export default function SidebarTab({ tabs }: Readonly<SidebarTabProps>) {
               {config.onBack && (
                 <DropdownMenuItem onClick={config.onBack}>
                   <ArrowLeft className="mr-2" />
-                  Back to bases
+                  返回資料庫清單
                 </DropdownMenuItem>
               )}
               {config.onBack && <DropdownMenuSeparator />}
@@ -97,7 +97,7 @@ export default function SidebarTab({ tabs }: Readonly<SidebarTabProps>) {
                   href="https://github.com/outerbase/studio/issues"
                   target="_blank"
                 >
-                  Report issues
+                  回報問題
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem inset>
@@ -106,7 +106,7 @@ export default function SidebarTab({ tabs }: Readonly<SidebarTabProps>) {
                   href="https://www.outerbase.com/about/"
                   target="_blank"
                 >
-                  About us
+                  關於我們
                 </Link>
               </DropdownMenuItem>
             </DropdownMenuContent>

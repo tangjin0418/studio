@@ -90,7 +90,7 @@ function mapExplanationRows(props: QueryExplanationProps) {
   if (props.dialect === "postgres") {
     return {
       _tag: "SUCCESS" as const,
-      value: "Postgres dialect is not supported yet",
+      value: "尚未支援 PostgreSQL 方言",
     };
   }
 
@@ -112,7 +112,7 @@ export function QueryExplanation(props: QueryExplanationProps) {
     return (
       <div>
         <p className="text-destructive">
-          Something went wrong while trying to display the explanation!
+          顯示執行計畫時發生錯誤。
         </p>
       </div>
     );

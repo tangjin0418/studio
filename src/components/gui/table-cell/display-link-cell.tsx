@@ -43,7 +43,7 @@ export default function DisplayLinkCell({ link }: { link: string }) {
                 href={link}
                 rel="noreferrer"
               >
-                <Button>Open Link</Button>
+                <Button>開啟連結</Button>
               </a>
             </div>
           </div>

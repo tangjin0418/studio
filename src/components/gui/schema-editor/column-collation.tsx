@@ -10,7 +10,7 @@ export default function ColumnCollation({
   return (
     <input
       value={value || ""}
-      placeholder="Collation"
+      placeholder="定序"
       disabled={disabled}
       list="collation-list"
       className="p-2 text-xs outline-hidden w-[150px] bg-inherit"

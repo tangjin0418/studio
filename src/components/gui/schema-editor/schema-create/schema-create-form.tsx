@@ -61,9 +61,9 @@ export function SchemaDatabaseCreateForm({
       )}
       <div className="flex shrink-0 grow-0 gap-2 border-neutral-200 px-1 py-4 dark:border-neutral-800">
         <div className="w-full">
-          <div className="mb-1 text-xs font-medium">Schema Name</div>
+          <div className="mb-1 text-xs font-medium">結構名稱</div>
           <Input
-            placeholder="Schema Name"
+            placeholder="結構名稱"
             value={value.name.new || value.name.old || ""}
             onChange={(e) => {
               setValue({
@@ -79,7 +79,7 @@ export function SchemaDatabaseCreateForm({
           />
           {schemaNameExists && (
             <small className="text-xs text-red-500">
-              The schema name `{value.name.new}` already exists.
+              結構名稱「{value.name.new}」已存在。
             </small>
           )}
         </div>

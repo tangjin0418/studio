@@ -54,7 +54,7 @@ export default function useTableResultColumnFilter({
       </PopoverTrigger>
       <PopoverContent className="p-0">
         <Command>
-          <CommandInput placeholder="Search column here" />
+          <CommandInput placeholder="搜尋欄位…" />
           {!!columnFilterBadge && (
             <>
               <button
@@ -64,7 +64,7 @@ export default function useTableResultColumnFilter({
                 className="hover:bg-secondary aria-selected:bg-accent aria-selected:text-accent-foreground relative mx-1 my-1 flex cursor-default items-center rounded-sm px-2 py-1.5 text-sm font-semibold outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50"
               >
                 <ListChecks className="mr-2 h-4 w-4" />
-                Select all columns
+                選取全部欄位
               </button>
               <CommandSeparator />
             </>

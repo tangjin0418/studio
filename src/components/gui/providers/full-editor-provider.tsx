@@ -53,7 +53,7 @@ function FullEditorSheet({ option }: { option: FullEditorOption }) {
           <div className="p-4 flex gap-2">
             <div className="grow" />
             <Button onClick={option.onCancel} variant={"destructive"}>
-              Close
+              關閉
             </Button>
             <Button
               onClick={() => {

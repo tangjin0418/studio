@@ -5,29 +5,29 @@ import { TooltipExplainHandle } from "./tooltip-handle";
 
 export function TableBlock(props: ExplainNodeProps) {
   let bgColor = "bg-emerald-700";
-  let label = "Unique Key Lookup";
+  let label = "唯一鍵查找";
 
   if (props.data.access_type === "ALL") {
     bgColor = "bg-rose-700";
-    label = "Full Table Scan";
+    label = "全表掃描";
   }
 
   if (props.data.access_type === "range") {
     bgColor = "bg-yellow-700";
-    label = "Index Range Scan";
+    label = "索引範圍掃描";
   }
 
   if (props.data.access_type === "ref") {
-    label = "Non-Unique Key Lookup";
+    label = "非唯一鍵查找";
   }
 
   if (props.data.access_type === "index") {
     bgColor = "bg-rose-700";
-    label = "Full Index Scan";
+    label = "全索引掃描";
   }
 
   if (props.data.access_type === "const") {
-    label = "Single Row (constant)";
+    label = "單列（常數）";
     bgColor = "bg-sky-700";
   }
 

@@ -207,12 +207,12 @@ export default function TableDataWindow({
     <div className="flex h-full w-full flex-col overflow-hidden">
       {executeError && (
         <AlertDialog open={true}>
-          <AlertDialogContent title="Error">
-            <AlertDialogTitle>Error</AlertDialogTitle>
+          <AlertDialogContent title="錯誤">
+            <AlertDialogTitle>錯誤</AlertDialogTitle>
             <AlertDialogDescription>{executeError} </AlertDialogDescription>
             <AlertDialogFooter>
               <AlertDialogAction onClick={() => setExecuteError(null)}>
-                Continue
+                繼續
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
@@ -234,11 +234,11 @@ export default function TableDataWindow({
               onClick={onNewRow}
               className="flex items-center gap-1"
             >
-              <div className="text-sm">Add row</div>
+              <div className="text-sm">新增資料列</div>
             </Button>
 
             <Button variant={"secondary"} onClick={onRemoveRow}>
-              <div className="text-sm">Delete row</div>
+              <div className="text-sm">刪除資料列</div>
             </Button>
           </div>
 
@@ -247,7 +247,7 @@ export default function TableDataWindow({
               {filterColumnButton}
               <input
                 type="text"
-                placeholder="eg: id=5"
+                placeholder="例如：id=5"
                 value={whereInput}
                 onChange={(e) => setWhereInput(e.currentTarget.value)}
                 onKeyDown={(e) => {
@@ -262,7 +262,7 @@ export default function TableDataWindow({
 
           <div className="mr-2 flex flex-1 flex-row-reverse items-center gap-2">
             {/* <ToolbarButton
-              text="Save"
+              text="儲存"
               // icon={<LucideSaveAll className="h-4 w-4" />}
               tooltip={`Commit your changes (${KEY_BINDING.commit.toString()})`}
               disabled={!changeNumber || isExecuting}
@@ -272,7 +272,7 @@ export default function TableDataWindow({
             />
 
             <ToolbarButton
-              text="Discard"
+              text="放棄變更"
               tooltip={`Dicard all changes (${KEY_BINDING.discard.toString()})`}
               destructive
               disabled={!changeNumber}
@@ -293,7 +293,7 @@ export default function TableDataWindow({
                 </Button>
 
                 <Button variant={"destructive"} onClick={onDiscard}>
-                  <div className="text-sm">Discard</div>
+                  <div className="text-sm">放棄變更</div>
                 </Button>
               </>
             ) : (
@@ -367,10 +367,10 @@ export default function TableDataWindow({
                     }}
                     style={{ width: 50 }}
                     className="h-8 rounded bg-neutral-200 p-1 pr-2 pl-2 text-xs dark:bg-neutral-900"
-                    alt="Limit"
+                    alt="筆數上限"
                   />
                 </TooltipTrigger>
-                <TooltipContent>Limit</TooltipContent>
+                <TooltipContent>筆數上限</TooltipContent>
               </Tooltip>
 
               <Tooltip>
@@ -394,10 +394,10 @@ export default function TableDataWindow({
                     }}
                     style={{ width: 50 }}
                     className="h-full rounded bg-neutral-200 p-1 pr-2 pl-2 text-xs dark:bg-neutral-900"
-                    alt="Offset"
+                    alt="位移量"
                   />
                 </TooltipTrigger>
-                <TooltipContent>Offset</TooltipContent>
+                <TooltipContent>位移量</TooltipContent>
               </Tooltip>
             </div>
 
