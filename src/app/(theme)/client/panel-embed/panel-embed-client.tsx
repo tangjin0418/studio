@@ -14,6 +14,7 @@ export default function PanelEmbedClient() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [driver, setDriver] = useState<PanelFileDriver | null>(null);
+  const [showCredentials, setShowCredentials] = useState(false);
 
   const name = useMemo(() => file.split("/").filter(Boolean).at(-1) ?? "Database", [file]);
 
@@ -21,6 +22,22 @@ export default function PanelEmbedClient() {
     if (server && file && kind === "sqlite") {
       setDriver(new PanelFileDriver({ server, file, kind, username: "", password: "" }, readOnly));
     }
+  }, [server, file, kind, readOnly]);
+
+  useEffect(() => {
+    if (!server || !file || kind !== "h2") return;
+
+    let cancelled = false;
+    const defaultDriver = new PanelFileDriver({ server, file, kind, username: "", password: "" }, readOnly);
+    defaultDriver.query("SELECT 1").then(() => {
+      if (!cancelled) setDriver(defaultDriver);
+    }).catch(() => {
+      if (!cancelled) setShowCredentials(true);
+    });
+
+    return () => {
+      cancelled = true;
+    };
   }, [server, file, kind, readOnly]);
 
   if (!server || !file) {
@@ -37,10 +54,15 @@ export default function PanelEmbedClient() {
     return <div className="p-6 text-sm text-neutral-400">Opening database…</div>;
   }
 
+  if (!showCredentials) {
+    return <div className="flex min-h-screen items-center justify-center bg-background p-6 text-sm text-muted-foreground">正在連線資料庫…</div>;
+  }
+
   return (
     <main className="flex min-h-screen items-center justify-center bg-background p-6 text-foreground">
       <form
         className="w-full max-w-lg space-y-4 rounded-lg border border-border bg-card p-6 shadow-lg"
+        autoComplete="off"
         onSubmit={(event) => {
           event.preventDefault();
           setDriver(new PanelFileDriver({ server, file, kind, username, password }, readOnly));
@@ -54,8 +76,8 @@ export default function PanelEmbedClient() {
           使用者名稱
           <input
             className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2"
-            autoComplete="username"
-            placeholder="依資料庫設定輸入；LuckPerms H2 可留空"
+            autoComplete="off"
+            name="database-user"
             value={username}
             onChange={(event) => setUsername(event.currentTarget.value)}
           />
@@ -65,7 +87,8 @@ export default function PanelEmbedClient() {
           <input
             className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2"
             type="password"
-            autoComplete="current-password"
+            autoComplete="off"
+            name="database-password"
             value={password}
             onChange={(event) => setPassword(event.currentTarget.value)}
           />
