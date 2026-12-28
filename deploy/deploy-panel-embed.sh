@@ -30,12 +30,13 @@ rsync -a -e "ssh -p ${SSH_PORT} -i ${SSH_KEY} -o BatchMode=yes" \
 rsync -a -e "ssh -p ${SSH_PORT} -i ${SSH_KEY} -o BatchMode=yes" \
     deploy/outerbase-studio.conf "${REMOTE}:/etc/nginx/snippets/outerbase-studio.conf"
 rsync -a -e "ssh -p ${SSH_PORT} -i ${SSH_KEY} -o BatchMode=yes" \
-    deploy/outerbase-studio-site.conf "${REMOTE}:/etc/nginx/sites-available/outerbase-studio.conf"
+    deploy/outerbase-disabled-site.conf "${REMOTE}:/etc/nginx/sites-available/outerbase-disabled.conf"
 
 ssh -p "$SSH_PORT" -i "$SSH_KEY" -o BatchMode=yes "$REMOTE" '
 set -Eeuo pipefail
 chown -R www-data:www-data /opt/tj-outerbase-studio
-ln -sfn /etc/nginx/sites-available/outerbase-studio.conf /etc/nginx/sites-enabled/outerbase-studio.conf
+rm -f /etc/nginx/sites-enabled/outerbase-studio.conf /etc/nginx/sites-available/outerbase-studio.conf
+ln -sfn /etc/nginx/sites-available/outerbase-disabled.conf /etc/nginx/sites-enabled/outerbase-disabled.conf
 if ! grep -qF "include /etc/nginx/snippets/outerbase-studio.conf;" /etc/nginx/sites-enabled/pterodactyl.conf; then
   sed -i "/root \/var\/www\/pterodactyl\/public;/a\    include /etc/nginx/snippets/outerbase-studio.conf;" /etc/nginx/sites-enabled/pterodactyl.conf
 fi
@@ -47,4 +48,4 @@ systemctl reload nginx
 systemctl --no-pager --full status outerbase-studio.service
 '
 
-echo "Outerbase Studio deployed at /outerbase-studio/ and on outerbase.tjservice.org."
+echo "Outerbase Studio deployed for the Panel at /outerbase-studio/. The public hostname is disabled."
