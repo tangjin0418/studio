@@ -7,7 +7,7 @@ import {
 } from "@/drivers/base-driver";
 import { convertSqliteType } from "@/drivers/sqlite/sql-helper";
 
-export type PanelDatabaseKind = "sqlite" | "h2";
+export type PanelDatabaseKind = "sqlite" | "h2" | "mysql";
 
 interface RawResult {
   columns?: string[];
@@ -23,6 +23,7 @@ interface PanelConnection {
   kind: PanelDatabaseKind;
   username: string;
   password: string;
+  databaseId?: number;
 }
 
 async function panelPost<T>(url: string, body: Record<string, unknown>): Promise<T> {
@@ -82,7 +83,7 @@ function isReadStatement(sql: string): boolean {
   return /^(SELECT|WITH|VALUES|TABLE|EXPLAIN|PRAGMA)\b/i.test(statement);
 }
 
-class PanelQueryable implements QueryableBaseDriver {
+export class PanelQueryable implements QueryableBaseDriver {
   constructor(private readonly connection: PanelConnection, private readonly readOnly: boolean) {}
 
   private async sqlite(action: string, sql: string): Promise<RawResult> {
@@ -162,6 +163,13 @@ class PanelQueryable implements QueryableBaseDriver {
     try {
       if (this.readOnly && !isReadStatement(sql)) {
         throw new Error("此資料庫檔案只有讀取權限。");
+      }
+      if (this.connection.kind === "mysql") {
+        if (!this.connection.databaseId) throw new Error("找不到資料庫識別碼。");
+        return resultSet(await panelPost<RawResult>(
+          `/api/client/servers/${encodeURIComponent(this.connection.server)}/databases/${this.connection.databaseId}/outerbase-query`,
+          { statement: sql }
+        ));
       }
       if (this.connection.kind === "h2") {
         const metadata = await this.h2Metadata(sql);

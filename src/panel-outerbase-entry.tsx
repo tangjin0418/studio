@@ -1,0 +1,59 @@
+import React from "react";
+import { createRoot } from "react-dom/client";
+import { TooltipProvider } from "@radix-ui/react-tooltip";
+import { Studio } from "@/components/gui/studio";
+import { StudioExtensionManager } from "@/core/extension-manager";
+import { createMySQLExtensions } from "@/core/standard-extension";
+import MySQLLikeDriver from "@/drivers/mysql/mysql-driver";
+import { PanelQueryable } from "@/drivers/panel-file-driver";
+
+interface PanelEditorOptions {
+  server: string;
+  databaseId: number;
+  databaseName: string;
+  stylesheetUrl: string;
+}
+
+export function mount(host: HTMLElement, options: PanelEditorOptions): () => void {
+  const shadow = host.shadowRoot ?? host.attachShadow({ mode: "open" });
+  shadow.replaceChildren();
+
+  const stylesheet = document.createElement("link");
+  stylesheet.rel = "stylesheet";
+  stylesheet.href = options.stylesheetUrl;
+  const mountNode = document.createElement("div");
+  mountNode.className = "dark";
+  mountNode.style.minHeight = "600px";
+  mountNode.style.height = "100%";
+  shadow.append(stylesheet, mountNode);
+
+  const queryable = new PanelQueryable(
+    {
+      server: options.server,
+      file: "",
+      kind: "mysql",
+      username: "",
+      password: "",
+      databaseId: options.databaseId,
+    },
+    false
+  );
+  const driver = new MySQLLikeDriver(queryable, options.databaseName);
+  const root = createRoot(mountNode);
+  root.render(
+    <TooltipProvider>
+      <Studio
+        driver={driver}
+        extensions={new StudioExtensionManager(createMySQLExtensions())}
+        name={options.databaseName}
+        color="gray"
+        containerClassName="h-full"
+      />
+    </TooltipProvider>
+  );
+
+  return () => {
+    root.unmount();
+    shadow.replaceChildren();
+  };
+}
