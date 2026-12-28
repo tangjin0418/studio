@@ -11,7 +11,7 @@ export default function PanelEmbedClient() {
   const file = params.get("file") ?? "";
   const kind = (params.get("kind") === "h2" ? "h2" : "sqlite") as PanelDatabaseKind;
   const readOnly = params.get("readOnly") === "1";
-  const [username, setUsername] = useState("sa");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [driver, setDriver] = useState<PanelFileDriver | null>(null);
 
@@ -55,6 +55,7 @@ export default function PanelEmbedClient() {
           <input
             className="mt-1 w-full rounded-md border border-input bg-background px-3 py-2"
             autoComplete="username"
+            placeholder="依資料庫設定輸入；LuckPerms H2 可留空"
             value={username}
             onChange={(event) => setUsername(event.currentTarget.value)}
           />
