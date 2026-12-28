@@ -9,7 +9,7 @@ import { PanelQueryable } from "@/drivers/panel-file-driver";
 
 interface PanelEditorOptions {
   server: string;
-  databaseId: number;
+  databaseId: string;
   databaseName: string;
   stylesheetUrl: string;
 }

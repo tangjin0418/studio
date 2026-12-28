@@ -23,7 +23,7 @@ interface PanelConnection {
   kind: PanelDatabaseKind;
   username: string;
   password: string;
-  databaseId?: number;
+  databaseId?: string;
 }
 
 async function panelPost<T>(url: string, body: Record<string, unknown>): Promise<T> {
