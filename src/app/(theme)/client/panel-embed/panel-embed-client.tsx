@@ -28,12 +28,21 @@ export default function PanelEmbedClient() {
     if (!server || !file || kind !== "h2") return;
 
     let cancelled = false;
-    const defaultDriver = new PanelFileDriver({ server, file, kind, username: "", password: "" }, readOnly);
-    defaultDriver.query("SELECT 1").then(() => {
-      if (!cancelled) setDriver(defaultDriver);
-    }).catch(() => {
+    const connect = async () => {
+      for (const username of ["", "sa"]) {
+        if (cancelled) return;
+        const candidate = new PanelFileDriver({ server, file, kind, username, password: "" }, readOnly);
+        try {
+          await candidate.query("SELECT 1");
+          if (!cancelled) setDriver(candidate);
+          return;
+        } catch {
+          // Try the next standard H2 login before asking for credentials.
+        }
+      }
       if (!cancelled) setShowCredentials(true);
-    });
+    };
+    void connect();
 
     return () => {
       cancelled = true;
