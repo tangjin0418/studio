@@ -34,7 +34,10 @@ rsync -a -e "ssh -p ${SSH_PORT} -i ${SSH_KEY} -o BatchMode=yes" \
 
 ssh -p "$SSH_PORT" -i "$SSH_KEY" -o BatchMode=yes "$REMOTE" '
 set -Eeuo pipefail
-chown -R www-data:www-data /opt/tj-outerbase-studio
+if ! id -u tj-outerbase >/dev/null 2>&1; then
+  useradd --system --user-group --home-dir /nonexistent --shell /usr/sbin/nologin tj-outerbase
+fi
+chown -R tj-outerbase:tj-outerbase /opt/tj-outerbase-studio
 rm -f /etc/nginx/sites-enabled/outerbase-studio.conf /etc/nginx/sites-available/outerbase-studio.conf
 ln -sfn /etc/nginx/sites-available/outerbase-disabled.conf /etc/nginx/sites-enabled/outerbase-disabled.conf
 if ! grep -qF "include /etc/nginx/snippets/outerbase-studio.conf;" /etc/nginx/sites-enabled/pterodactyl.conf; then

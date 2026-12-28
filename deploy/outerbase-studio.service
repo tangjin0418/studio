@@ -4,8 +4,8 @@ After=network.target
 
 [Service]
 Type=simple
-User=www-data
-Group=www-data
+User=tj-outerbase
+Group=tj-outerbase
 WorkingDirectory=/opt/tj-outerbase-studio
 Environment=NODE_ENV=production
 Environment=HOSTNAME=127.0.0.1
@@ -14,10 +14,29 @@ ExecStart=/usr/bin/node /opt/tj-outerbase-studio/server.js
 Restart=on-failure
 RestartSec=3
 NoNewPrivileges=true
+RestrictNamespaces=true
 PrivateTmp=true
-ProtectSystem=full
+PrivateDevices=true
+ProtectSystem=strict
 ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectProc=invisible
+ProcSubset=pid
+LockPersonality=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+InaccessiblePaths=/var/www /var/lib/pterodactyl /var/lib/tj-h2-worker /opt/tj-h2-worker /run/php /run/systemd /run/dbus /run/mysqld /run/redis /root /home /etc/ssh /etc/letsencrypt /var/log -/var/lib/postgresql -/var/lib/docker -/var/lib/containerd -/srv -/mnt -/media
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1 ::1
+MemoryMax=1G
+TasksMax=64
 ReadWritePaths=/opt/tj-outerbase-studio
+UMask=0077
 
 [Install]
 WantedBy=multi-user.target
