@@ -12,5 +12,11 @@ esbuild.build({
   globalName: "TJOuterbasePanelEditor",
   target: ["es2020"],
   tsconfig: path.join(__dirname, "../tsconfig.json"),
-  define: { "process.env.NODE_ENV": '"production"' },
+  define: {
+    "process.env": JSON.stringify({
+      NODE_ENV: "production",
+      NEXT_PUBLIC_ANALYTIC_ENABLED: "",
+      NEXT_PUBLIC_STUDIO_VERSION: "0.10.2",
+    }),
+  },
 });
