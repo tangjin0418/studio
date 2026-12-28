@@ -8,11 +8,12 @@ import MySQLLikeDriver from "@/drivers/mysql/mysql-driver";
 import { PanelQueryable } from "@/drivers/panel-file-driver";
 import { PortalContainerProvider } from "@/components/ui/portal-container";
 
+declare const __PANEL_EDITOR_CSS__: string;
+
 interface PanelEditorOptions {
   server: string;
   databaseId: string;
   databaseName: string;
-  stylesheetUrl: string;
 }
 
 export function mount(
@@ -22,15 +23,16 @@ export function mount(
   const shadow = host.shadowRoot ?? host.attachShadow({ mode: "open" });
   shadow.replaceChildren();
 
-  const stylesheet = document.createElement("link");
-  stylesheet.rel = "stylesheet";
-  stylesheet.href = options.stylesheetUrl;
+  const stylesheet = document.createElement("style");
+  stylesheet.textContent = __PANEL_EDITOR_CSS__;
   const mountNode = document.createElement("div");
   mountNode.className =
     "dark h-full min-h-[600px] w-full overflow-hidden bg-background text-foreground";
   mountNode.style.minHeight = "600px";
   mountNode.style.height = "100%";
-  shadow.append(stylesheet, mountNode);
+  const portalContainer = document.createElement("div");
+  portalContainer.className = "dark";
+  shadow.append(stylesheet, mountNode, portalContainer);
 
   const queryable = new PanelQueryable(
     {
@@ -46,7 +48,7 @@ export function mount(
   const driver = new MySQLLikeDriver(queryable, options.databaseName);
   const root = createRoot(mountNode);
   root.render(
-    <PortalContainerProvider container={shadow}>
+    <PortalContainerProvider container={portalContainer}>
       <TooltipProvider>
         <Studio
           driver={driver}

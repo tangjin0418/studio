@@ -14,8 +14,8 @@ command -v rsync >/dev/null
 cd "$APP_DIR"
 npm run tsc -- --pretty false
 npm run build
-node scripts/build-panel-embed.cjs
 cat .next/static/css/*.css > public/panel-editor.css
+node scripts/build-panel-embed.cjs
 mkdir -p .next/standalone/.next/static
 rsync -a --delete .next/static/ .next/standalone/.next/static/
 if [[ -d public ]]; then
