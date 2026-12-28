@@ -38,7 +38,7 @@ export default function SidebarTab({ tabs }: Readonly<SidebarTabProps>) {
 
   const searchParams = useSearchParams();
   const disableToggle =
-    searchParams.get("disableThemeToggle") === "1" || forcedTheme;
+    searchParams?.get("disableThemeToggle") === "1" || forcedTheme;
 
   const config = useStudioContext();
 
