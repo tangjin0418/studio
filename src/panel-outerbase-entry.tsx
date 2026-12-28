@@ -25,6 +25,11 @@ export function mount(host: HTMLElement, options: PanelEditorOptions): () => voi
   mountNode.className = "dark";
   mountNode.style.minHeight = "600px";
   mountNode.style.height = "100%";
+  // Keep the embedded UI readable against the panel's dark modal. The public
+  // Studio dark palette is nearly black, which loses table and editor detail
+  // when shown inside the panel overlay.
+  mountNode.style.cssText +=
+    ";--background:#151b22;--foreground:#edf2f7;--color-surface:#1b242d;--color-surface-hover:#2b3742;--card:#202a34;--card-foreground:#edf2f7;--popover:#202a34;--popover-foreground:#edf2f7;--secondary:#2b3742;--secondary-foreground:#edf2f7;--muted:#35424e;--muted-foreground:#c2ccd6;--accent:#34495b;--accent-foreground:#ffffff;--border:#465563;--input:#3b4855;--ring:#8abde3;--selected:#36536b;--scroll-bar:#657787;--scroll-bar-hover:#8a9ba9";
   shadow.append(stylesheet, mountNode);
 
   const queryable = new PanelQueryable(
