@@ -6,6 +6,7 @@ import { StudioExtensionManager } from "@/core/extension-manager";
 import { createMySQLExtensions } from "@/core/standard-extension";
 import MySQLLikeDriver from "@/drivers/mysql/mysql-driver";
 import { PanelQueryable } from "@/drivers/panel-file-driver";
+import { PortalContainerProvider } from "@/components/ui/portal-container";
 
 interface PanelEditorOptions {
   server: string;
@@ -14,7 +15,10 @@ interface PanelEditorOptions {
   stylesheetUrl: string;
 }
 
-export function mount(host: HTMLElement, options: PanelEditorOptions): () => void {
+export function mount(
+  host: HTMLElement,
+  options: PanelEditorOptions
+): () => void {
   const shadow = host.shadowRoot ?? host.attachShadow({ mode: "open" });
   shadow.replaceChildren();
 
@@ -22,7 +26,8 @@ export function mount(host: HTMLElement, options: PanelEditorOptions): () => voi
   stylesheet.rel = "stylesheet";
   stylesheet.href = options.stylesheetUrl;
   const mountNode = document.createElement("div");
-  mountNode.className = "dark h-full min-h-[600px] w-full overflow-hidden bg-background text-foreground";
+  mountNode.className =
+    "dark h-full min-h-[600px] w-full overflow-hidden bg-background text-foreground";
   mountNode.style.minHeight = "600px";
   mountNode.style.height = "100%";
   shadow.append(stylesheet, mountNode);
@@ -41,15 +46,17 @@ export function mount(host: HTMLElement, options: PanelEditorOptions): () => voi
   const driver = new MySQLLikeDriver(queryable, options.databaseName);
   const root = createRoot(mountNode);
   root.render(
-    <TooltipProvider>
-      <Studio
-        driver={driver}
-        extensions={new StudioExtensionManager(createMySQLExtensions())}
-        name={options.databaseName}
-        color="gray"
-        containerClassName="h-full"
-      />
-    </TooltipProvider>
+    <PortalContainerProvider container={shadow}>
+      <TooltipProvider>
+        <Studio
+          driver={driver}
+          extensions={new StudioExtensionManager(createMySQLExtensions())}
+          name={options.databaseName}
+          color="gray"
+          containerClassName="h-full"
+        />
+      </TooltipProvider>
+    </PortalContainerProvider>
   );
 
   return () => {

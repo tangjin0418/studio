@@ -5,12 +5,23 @@ import { Cross2Icon } from "@radix-ui/react-icons";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import { usePortalContainer } from "@/components/ui/portal-container";
 
 const Dialog = DialogPrimitive.Root;
 
 const DialogTrigger = DialogPrimitive.Trigger;
 
-const DialogPortal = DialogPrimitive.Portal;
+const DialogPortal = (
+  props: React.ComponentPropsWithoutRef<typeof DialogPrimitive.Portal>
+) => {
+  const container = usePortalContainer();
+  return (
+    <DialogPrimitive.Portal
+      container={props.container ?? container}
+      {...props}
+    />
+  );
+};
 
 const DialogClose = DialogPrimitive.Close;
 
