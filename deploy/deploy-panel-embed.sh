@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+APP_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+SSH_HOST="tw-node-0.tjservice.org"
+SSH_PORT="87"
+SSH_KEY="${HOME}/.ssh/id_ed25519"
+REMOTE="root@${SSH_HOST}"
+
+command -v npm >/dev/null
+command -v rsync >/dev/null
+[[ -r "$SSH_KEY" ]]
+
+cd "$APP_DIR"
+npm run tsc -- --pretty false
+npm run build
+mkdir -p .next/standalone/.next/static
+rsync -a --delete .next/static/ .next/standalone/.next/static/
+if [[ -d public ]]; then
+    mkdir -p .next/standalone/public
+    rsync -a --delete public/ .next/standalone/public/
+fi
+
+rsync -a --delete -e "ssh -p ${SSH_PORT} -i ${SSH_KEY} -o BatchMode=yes" \
+    .next/standalone/ "${REMOTE}:/opt/tj-outerbase-studio/"
+rsync -a -e "ssh -p ${SSH_PORT} -i ${SSH_KEY} -o BatchMode=yes" \
+    deploy/outerbase-studio.service "${REMOTE}:/etc/systemd/system/outerbase-studio.service"
+rsync -a -e "ssh -p ${SSH_PORT} -i ${SSH_KEY} -o BatchMode=yes" \
+    deploy/outerbase-studio.conf "${REMOTE}:/etc/nginx/snippets/outerbase-studio.conf"
+
+ssh -p "$SSH_PORT" -i "$SSH_KEY" -o BatchMode=yes "$REMOTE" '
+set -Eeuo pipefail
+chown -R www-data:www-data /opt/tj-outerbase-studio
+if ! grep -qF "include /etc/nginx/snippets/outerbase-studio.conf;" /etc/nginx/sites-enabled/pterodactyl.conf; then
+  sed -i "/root \/var\/www\/pterodactyl\/public;/a\    include /etc/nginx/snippets/outerbase-studio.conf;" /etc/nginx/sites-enabled/pterodactyl.conf
+fi
+systemctl daemon-reload
+systemctl enable --now outerbase-studio.service
+systemctl restart outerbase-studio.service
+nginx -t
+systemctl reload nginx
+systemctl --no-pager --full status outerbase-studio.service
+'
+
+echo "Outerbase Studio deployed behind /outerbase-studio/."

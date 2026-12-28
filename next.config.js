@@ -5,6 +5,7 @@ const pkg = require("./package.json");
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  basePath: "/outerbase-studio",
   reactStrictMode: false,
   pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],
   env: {

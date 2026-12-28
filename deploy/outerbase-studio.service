@@ -1,0 +1,23 @@
+[Unit]
+Description=Outerbase Studio for Pterodactyl file databases
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/tj-outerbase-studio
+Environment=NODE_ENV=production
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3100
+ExecStart=/usr/bin/node /opt/tj-outerbase-studio/server.js
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/tj-outerbase-studio
+
+[Install]
+WantedBy=multi-user.target
